@@ -94,16 +94,58 @@ class Bot(BaseBot):
                     "/lista 2: próxima página."
                 )
 
-                if user.id == ADMIN_ID:
-                    response += (
-                        "\n<#FFD700>ADMINISTRADOR\n"
-                        "<#FFFFFF>/seguir: seguir você.\n"
-                        "/para: parar de seguir."
-                    )
-
                 await self.highrise.send_whisper(
                     user.id, response
                 )
+
+                if user.id == ADMIN_ID:
+
+                    await self.highrise.send_whisper(
+                        user.id,
+                        "<#FFD700><b>👑 ADMINISTRADOR\n"
+                        "<#FFFFFF>/seguir: seguir você.\n"
+                        "/para: parar de seguir.\n"
+                        "/copiar: copiar seu visual."
+                    )
+
+                return
+
+            if text == "/copiar":
+
+                if user.id != ADMIN_ID:
+
+                    await self.highrise.send_whisper(
+                        user.id,
+                        "Comando exclusivo do administrador."
+                    )
+
+                    return
+
+                try:
+
+                    response = await self.highrise.get_user_outfit(
+                        user.id
+                    )
+
+                    await self.highrise.set_outfit(
+                        response.outfit
+                    )
+
+                    await self.highrise.chat(
+                        "Pronto! Visual copiado com sucesso. 😎"
+                    )
+
+                except Exception as e:
+
+                    print(
+                        f"[COPIAR] Erro: {e}",
+                        flush=True
+                    )
+
+                    await self.highrise.send_whisper(
+                        user.id,
+                        "Não foi possível copiar seu visual."
+                    )
 
                 return
 
