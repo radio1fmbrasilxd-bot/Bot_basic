@@ -205,6 +205,6 @@ class EmoteSystem:
         )
 
         if page < len(pages):
-            response += f"\n/list {page + 1}"
+response += f"\n/lista {page + 1}"
 
         return response
