@@ -8,7 +8,7 @@ from highrise.__main__ import BotDefinition, main
 from config import ROOM_ID, BOT_TOKEN, ADMIN_ID
 from emote_system import EmoteSystem
 from idle_dance import IdleDance
-
+from teleport_system import TeleportSystem
 
 class Bot(BaseBot):
 
@@ -21,6 +21,7 @@ class Bot(BaseBot):
         self.last_follow_move = 0
         self.room_players = set()
         self.idle_dance = IdleDance(self)
+        self.teleport_system = TeleportSystem(self)
 
     async def on_start(self, session_metadata):
 
@@ -73,6 +74,12 @@ class Bot(BaseBot):
         command = parts[0]
 
         try:
+
+            if command in ("/tp", "/tpbot"):
+                await self.teleport_system.execute(
+                    user, parts
+                )
+                return
 
             if text in ("stop", "/stop"):
 
@@ -278,6 +285,7 @@ class Bot(BaseBot):
     async def on_user_leave(self, user):
 
         self.room_players.discard(user.id)
+        self.teleport_system.cooldowns.pop(user.id, None)
 
         await self.emotes.stop(
             user.id, reset=False
