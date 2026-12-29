@@ -25,7 +25,8 @@ class Bot(BaseBot):
     async def on_start(self, session_metadata):
 
         self.bot_id = session_metadata.user_id
-                try:
+
+        try:
             response = await self.highrise.get_room_users()
 
             self.room_players = {
@@ -275,7 +276,8 @@ class Bot(BaseBot):
             print(f"[SEGUIR] Erro: {e}")
 
     async def on_user_leave(self, user):
-      self.room_players.discard(user.id)
+
+        self.room_players.discard(user.id)
 
         await self.emotes.stop(
             user.id, reset=False
