@@ -7,6 +7,7 @@ from highrise.__main__ import BotDefinition, main
 
 from config import ROOM_ID, BOT_TOKEN, ADMIN_ID
 from emote_system import EmoteSystem
+from idle_dance import IdleDance
 
 
 class Bot(BaseBot):
@@ -18,10 +19,24 @@ class Bot(BaseBot):
         self.bot_id = None
         self.follow_id = None
         self.last_follow_move = 0
+        self.room_players = set()
+        self.idle_dance = IdleDance(self)
 
     async def on_start(self, session_metadata):
 
         self.bot_id = session_metadata.user_id
+                try:
+            response = await self.highrise.get_room_users()
+
+            self.room_players = {
+                player.id for player, position in response.content
+                if player.id != self.bot_id
+            }
+
+        except Exception as e:
+            print(f"[SALA] Erro: {e}", flush=True)
+
+        self.idle_dance.start()
 
         print(
             f"Bot conectado! "
@@ -33,6 +48,7 @@ class Bot(BaseBot):
 
         if user.id == self.bot_id:
             return
+        self.room_players.add(user.id)
 
         await self.highrise.chat(
             f"<#60A5FA>👋 Bem-vindo(a), @{user.username}!\n"
@@ -259,6 +275,7 @@ class Bot(BaseBot):
             print(f"[SEGUIR] Erro: {e}")
 
     async def on_user_leave(self, user):
+      self.room_players.discard(user.id)
 
         await self.emotes.stop(
             user.id, reset=False
