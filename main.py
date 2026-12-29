@@ -115,7 +115,8 @@ class Bot(BaseBot):
                     "<#FFFFFF>Nome ou número: executar emote.\n"
                     "STOP: parar emote.\n"
                     "/lista: lista de emotes.\n"
-                    "/lista 2: próxima página."
+                    "/lista 2: próxima página.\n"
+                    "/tp @usuario: ir até o jogador."
                 )
 
                 await self.highrise.send_whisper(
@@ -129,7 +130,8 @@ class Bot(BaseBot):
                         "<#FFD700><b>👑 ADMINISTRADOR\n"
                         "<#FFFFFF>/seguir: seguir você.\n"
                         "/para: parar de seguir.\n"
-                        "/copiar: copiar seu visual."
+                        "/copiar: copiar seu visual.\n"
+                        "/tpbot: trazer o bot até você."
                     )
 
                 return
